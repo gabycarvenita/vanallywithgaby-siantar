@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Undangan Pernikahan</title>
+
+    
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&display=swap" rel="stylesheet">
+    
+    <style>
+        /* CSS Dasar dan Reset */
+        body, html {
+            margin: 0;
+            padding: 0;
+            height: 100%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: Arial, sans-serif;
+            color: #ffffff; 
+            text-align: center;
+            background-color: #333;
+            overflow: hidden;
+        }
+
+        /* Latar Belakang - GANTI DENGAN GAMBAR COVER LENGKAP ANDA */
+        .background-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            /* ⚠️ GANTI INI DENGAN URL GAMBAR COVER LENGKAP ANDA (termasuk tulisan 'Dearest.' dan teks undangan) */
+            background-image: url('cover.png'); 
+            background-size: cover;
+            background-position: center;
+            filter: brightness(90%); 
+        }
+        
+        /* Konten utama */
+        .content {
+            position: relative;
+            z-index: 10;
+            padding: 20px;
+            max-width: 90%; 
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100vh; 
+        }
+
+        /* Styling Nama Tamu (bagian yang akan berubah) */
+        #guestName {
+            font-family: 'Great Vibes', cursive;  
+            font-size: 4.5em; 
+            /* ⚠️ UBAH margin ini untuk menggeser Nama Tamu ke atas */
+            margin: -100px 0 75px 0; /* Nilai sebelumnya */
+            
+            /* GANTI dengan angka negatif yang lebih besar untuk naik lebih tinggi */
+            margin: -200px 0 175px 0; /* ⬅️ COBA NILAI INI DULU (Naik 100px) */
+            
+            line-height: 1;
+            font-weight: normal;
+            color: #ffffff;
+        }
+
+        /* Container Segel Lilin */
+        .envelope-section {
+            position: absolute;
+            top: 67%; /* ⬅️ PENTING: Sesuaikan nilai ini */
+            left: 50%;
+            transform: translate(-50%, 0); /* Untuk memusatkan horizontal */
+        }
+
+        /* Segel Lilin Biru (Tombol Hyperlink) */
+        .seal-link {
+            /* ⚠️ GANTI INI DENGAN URL GAMBAR SEGEL LILIN ASLI ANDA */
+            background-image: url('7_edited.png'); 
+            width: 110px; 
+            height: 110px; 
+            background-size: contain;
+            background-repeat: no-repeat;
+            background-position: center;
+            display: block;
+            border-radius: 50%;
+            cursor: pointer;
+            transition: transform 0.15s ease-in-out, box-shadow 0.15s ease-in-out;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.4); 
+            margin-bottom: 25px; /* Jarak bawah sebelum ada teks instruksi */
+        }
+
+        .seal-link:hover { transform: scale(1.05); box-shadow: 0 6px 12px rgba(0,0,0,0.5); }
+        .seal-link:active { transform: scale(0.95); box-shadow: 0 2px 4px rgba(0,0,0,0.3); }
+
+        /* Teks instruksi "please tap the seal to open" TELAH DIHAPUS */
+
+        /* Responsif untuk layar kecil (diperlukan penyesuaian margin) */
+        @media (max-width: 480px) {
+            #guestName {
+                font-size: 3.5em;
+                /* ⚠️ UBAH INI */
+                margin: -150px 0 120px 0; /* ⬅️ COBA INI (Naik 50px dari -100px) */
+            }
+            .seal-link {
+                width: 70px;
+                height: 70px;
+            }
+            .envelope-section {
+                margin-top: 0px;
+            }
+        }
+
+    </style>
+</head>
+<body>
+    
+    <div class="background-overlay"></div>
+
+    <div class="content">
+        <h1 id="guestName">Guest Name</h1> 
+
+        <div class="envelope-section">
+            
+<a 
+                href="https://vanallywithgaby.my.canva.site/vanallywithgaby-weddinginvt" 
+                class="seal-link" 
+                id="sealLink" 
+                title="Tap to Open">
+</a>
+            
+            </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', (event) => {
+            const guestNameElement = document.getElementById('guestName');
+            
+            // FUNGSI UNTUK MENGAMBIL NAMA TAMU DARI URL
+            function getQueryParam(param) {
+                const urlParams = new URLSearchParams(window.location.search);
+                const name = urlParams.get(param);
+                // Mengambil nama tamu dari URL parameter "?to="
+                return name ? decodeURIComponent(name.replace(/\+/g, ' ')) : 'Guest Name';
+            }
+
+            // MENAMPILKAN NAMA TAMU PADA ELEMEN #guestName
+            guestNameElement.textContent = getQueryParam('to');
+        });
+        
+        // JANGAN LUPA: Tambahkan kembali kode audio play jika Anda ingin musik dimainkan saat segel diklik.
+    </script>
+</body>
+</html>
